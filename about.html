@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Обо мне — Growing Landing">
+    <title>Обо мне | Growing Landing</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/about.css">
+    <script src="script.js" defer></script>
+    <script src="js/about.js" defer></script>
+</head>
+<body>
+<header class="header" id="top">
+    <div class="container header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a>
+        <input class="nav-toggle" type="checkbox" id="nav-toggle">
+        <label class="burger" for="nav-toggle"
+               aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="index.html#about">Главная</a><a href="about.html" aria-current="page">Обо мне</a><a href="index.html#projects">Проекты</a><a href="index.html#contact">Контакты</a>
+        </nav>
+        <button class="theme-toggle" type="button" id="theme-toggle" disabled title="Реализуем на лекции №9"
+                aria-label="Переключить тему">☾
+        </button>
+        <a class="header-cta" href="index.html#contact">Обсудить проект <span>↗</span></a>
+    </div>
+</header>
+
+<main>
+    <!-- Задание 1: профиль. Тексты ниже — заглушки, их заменяет JavaScript -->
+    <section class="section container about-page" aria-labelledby="student-name">
+        <a class="back-link" href="index.html">← На главную</a>
+        <div class="profile-card">
+            <p class="section-label">Обо мне</p>
+            <h1 id="student-name">Моё имя</h1>
+            <p class="profile-role" id="student-role">Моя профессия</p>
+            <p class="profile-meta">
+                <span id="student-city">Мой город</span>
+                <span id="student-age">Возраст</span>
+                <span id="student-status">Статус</span>
+            </p>
+            <p class="profile-desc" id="student-desc">Краткое описание</p>
+        </div>
+    </section>
+
+    <section class="section container" aria-labelledby="lr7-title">
+        <div class="section-heading"><div><p class="section-label">Лабораторная работа №7</p><h2 id="lr7-title">Условия и <em>расчёты.</em></h2></div><p class="section-intro">Результаты рассчитываются в JavaScript и отображаются на странице.</p></div>
+        <div class="lr7-grid">
+            <article class="about-panel lr7-panel"><h3>Мой уровень разработчика</h3><p id="dev-level">Уровень: —</p><p id="dev-age-status">Возрастной статус: —</p><p id="dev-junior-status">Статус Junior: —</p></article>
+            <article class="about-panel lr7-panel"><h3>Доступ и стоимость услуг</h3><p id="access-status-text">Статус доступа: —</p><p id="price-calculation">Расчёт стоимости: —</p></article>
+            <article class="about-panel lr7-panel"><h3>Категория проекта</h3><label for="projectType">Выберите направление</label><select id="projectType"><option value="web">Веб-сайт</option><option value="mobile"selected >Мобильное приложение</option><option value="game" >Игра</option><option value="design">UX/UI дизайн</option><option value="other">Другое</option></select><p id="select-category-name">Категория: —</p><p id="select-category-desc">Описание: —</p><p id="select-category-example">Пример: —</p></article>
+            <article class="about-panel lr7-panel lr7-summary"><h3>Итоговая карточка разработчика</h3><p id="final-developer-card">Карточка загружается…</p></article>
+        </div>
+    </section>
+
+    <!-- Задание 3: строки -->
+    <section class="section section-soft">
+        <div class="container">
+            <div class="section-heading">
+                <div><p class="section-label">Строки</p>
+                    <h2>Описание <em>профиля.</em></h2></div>
+                <p class="section-intro">Все тексты этого блока собираются из переменных в JavaScript.</p></div>
+            <div class="text-grid">
+                <div class="text-card">
+                    <span>Название проекта</span>
+                    <strong id="project-title">Название проекта</strong>
+                </div>
+                <div class="text-card">
+                    <span>Длина имени (символов)</span>
+                    <strong id="name-length">0</strong>
+                </div>
+                <div class="text-card">
+                    <span>Конкатенация (+)</span>
+                    <p id="sentence-concat">Предложение 1</p>
+                </div>
+                <div class="text-card">
+                    <span>Шаблонная строка (${})</span>
+                    <p id="sentence-template">Предложение 2</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Задание 2: статистика -->
+    <section class="section container" id="statistics">
+        <div class="section-heading">
+            <div><p class="section-label">Статистика</p>
+                <h2>Моя <em>статистика.</em></h2></div>
+            <p class="section-intro">Показатели рассчитаны в JavaScript. Промежуточные шаги смотрите во вкладке Console.</p></div>
+        <div class="stats-grid">
+            <div class="stat-card"><strong id="stat-total">—</strong><span>Всего проектов</span></div>
+            <div class="stat-card"><strong id="stat-average">—</strong><span>Проектов в месяц (среднее)</span></div>
+            <div class="stat-card"><strong id="stat-hours">—</strong><span>Часов на проекты</span></div>
+            <div class="stat-card"><strong id="stat-left">—</strong><span>До цели осталось проектов</span></div>
+            <div class="stat-card"><strong id="stat-weeks">—</strong><span>Дней сверх полных недель</span></div>
+            <div class="stat-card"><strong id="stat-converted">—</strong><span>Number("5") + 2</span></div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">G</span> grow<span
+            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="#top">Наверх ↑</a>
+    </div>
+</footer>
+</body>
+</html>

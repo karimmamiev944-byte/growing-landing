@@ -1,0 +1,112 @@
+/* Стили страницы about.html (лабораторная №6) */
+
+.nav a[aria-current="page"] {
+    color: var(--accent)
+}
+
+.about-page {
+    padding-top: 2.5rem
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+    font-weight: 800;
+    font-size: .9rem
+}
+
+.profile-card {
+    background: #f6f3ff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem
+}
+
+.profile-card h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.05;
+    margin: .5rem 0 .4rem
+}
+
+.profile-role {
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 1.25rem;
+    margin: 0 0 1rem
+}
+
+.profile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin: 0 0 1.4rem
+}
+
+.profile-meta span {
+    border: 1px solid #ded7ff;
+    background: white;
+    color: #6553aa;
+    padding: .5rem .85rem;
+    border-radius: 2rem;
+    font-size: .8rem;
+    font-weight: 800
+}
+
+.profile-desc {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 38rem;
+    margin: 0
+}
+
+.text-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem
+}
+
+.text-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem
+}
+
+.text-card span {
+    display: block;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .6rem
+}
+
+.text-card strong {
+    font-size: 1.5rem
+}
+
+.text-card p {
+    margin: 0;
+    line-height: 1.7
+}
+
+/* Лабораторная работа №7 */
+.lr7-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.lr7-panel h3 { margin-top: 0; }
+.lr7-panel p { line-height: 1.65; }
+.lr7-panel select { display: block; width: 100%; margin: .75rem 0 1rem; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: .75rem; background: white; color: var(--ink); font: inherit; }
+.lr7-summary { border-color: #b8a9ff; }
+
+@media (max-width: 48rem) {
+    .text-grid {
+        grid-template-columns: 1fr
+    }
+
+    .lr7-grid { grid-template-columns: 1fr; }
+
+    .profile-card {
+        padding: 1.6rem
+    }
+}

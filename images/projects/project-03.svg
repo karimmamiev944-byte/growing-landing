@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="PROJECT 03">
+  <rect width="800" height="420" rx="32" fill="#ffe7d2"/>
+  <circle cx="650" cy="95" r="145" fill="#7455e8" opacity=".16"/>
+  <circle cx="130" cy="370" r="180" fill="#32b98a" opacity=".18"/>
+  <rect x="170" y="80" width="460" height="260" rx="28" fill="#fff" opacity=".82"/>
+  <rect x="205" y="120" width="155" height="18" rx="9" fill="#7455e8" opacity=".82"/>
+  <rect x="205" y="163" width="330" height="12" rx="6" fill="#202235" opacity=".22"/>
+  <rect x="205" y="188" width="275" height="12" rx="6" fill="#202235" opacity=".16"/>
+  <rect x="205" y="235" width="150" height="68" rx="18" fill="#7455e8" opacity=".85"/>
+  <text x="400" y="385" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#202235">PROJECT 03</text>
+</svg>
