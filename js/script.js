@@ -843,7 +843,9 @@ function validatePhone() {
 // ЛАБА 13 — ЗАДАНИЕ 11. Форматируем номер по мере ввода.
 phoneInput.addEventListener("input", function () {
     let digits = phoneInput.value.replace(/\D/g, "");
-    if (digits.startsWith("996")) digits = digits.slice(3);
+    if (digits.startsWith("00996")) digits = digits.slice(5);
+    else if (digits.startsWith("996")) digits = digits.slice(3);
+    else if (digits.startsWith("0")) digits = digits.slice(1);
     digits = digits.slice(0, 9);
 
     if (digits.length === 0) {
