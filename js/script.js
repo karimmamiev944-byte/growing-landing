@@ -881,6 +881,15 @@ agreementInput.addEventListener("change", validateAgreement);
 nameInput.addEventListener("blur", validateName);
 emailInput.addEventListener("blur", validateEmail);
 
+// После первой проверки исправляем сообщение сразу во время ввода.
+function revalidateAfterFirstCheck(input, validator) {
+    if (input.hasAttribute("aria-invalid")) validator();
+}
+nameInput.addEventListener("input", function () { revalidateAfterFirstCheck(nameInput, validateName); });
+emailInput.addEventListener("input", function () { revalidateAfterFirstCheck(emailInput, validateEmail); });
+serviceInput.addEventListener("input", function () { revalidateAfterFirstCheck(serviceInput, validateService); });
+agreementInput.addEventListener("input", function () { revalidateAfterFirstCheck(agreementInput, validateAgreement); });
+
 // ЛАБА 13 — ЗАДАНИЕ 13. Проверяем все поля, собираем данные и показываем результат без сервера.
 contactForm.addEventListener("submit", function (event) {
     event.preventDefault();
