@@ -904,12 +904,10 @@ document.querySelector("#services-list").addEventListener("click", function (eve
     const serviceOption = Array.from(serviceInput.options).find(function (option) {
         return option.value === requestedService;
     });
-    if (serviceOption) {
-        serviceInput.value = serviceOption.value;
-    } else {
-        serviceInput.value = requestedService;
-    }
+    if (!serviceOption) return;
+    serviceInput.value = serviceOption.value;
     validateService();
+    document.querySelector("#form-feedback").textContent = "Услуга выбрана: " + serviceInput.value;
     contactForm.scrollIntoView({ behavior: "smooth", block: "center" });
     nameInput.focus({ preventScroll: true });
 });
