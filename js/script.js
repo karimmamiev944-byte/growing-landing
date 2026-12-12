@@ -738,15 +738,29 @@ function updateProjects() {
 // ЛАБА 13 — ЗАДАНИЕ 2. Обновляем поиск при вводе и очищаем запрос кнопкой.
 const projectSearchInput = document.querySelector("#project-search");
 const clearSearchButton = document.querySelector("#clear-search");
+function updateSearchClearButton() {
+    clearSearchButton.hidden = projectSearchInput.value.trim() === "";
+}
 projectSearchInput.addEventListener("input", function () {
     state.query = projectSearchInput.value;
     state.limit = 4;
+    updateSearchClearButton();
     updateProjects();
+});
+projectSearchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && projectSearchInput.value !== "") {
+        projectSearchInput.value = "";
+        state.query = "";
+        state.limit = 4;
+        updateSearchClearButton();
+        updateProjects();
+    }
 });
 clearSearchButton.addEventListener("click", function () {
     projectSearchInput.value = "";
     state.query = "";
     state.limit = 4;
+    updateSearchClearButton();
     updateProjects();
     projectSearchInput.focus();
 });
