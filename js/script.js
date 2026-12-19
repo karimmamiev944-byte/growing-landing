@@ -376,22 +376,7 @@ renderServices(developer.services);
 // ==================== ЛАБОРАТОРНАЯ РАБОТА №11 ====================
 // ЛАБА 11 — ЗАДАНИЕ 1. Проверка подключения JavaScript.
 // ЛАБА 11 — ЗАДАНИЕ 2. Находим кнопку темы.
-const themeButton = document.querySelector(".theme-toggle");
-console.log("Кнопка темы найдена:", themeButton);
-
-// ЛАБА 11 — ЗАДАНИЕ 3. Добавляем реакцию на нажатие кнопки.
-if (themeButton) {
-    themeButton.addEventListener("click", (event) => {
-        console.log("Тип события:", event.type, "Элемент:", event.target);
-        // ЛАБА 11 — ЗАДАНИЕ 4. Переключаем тёмную и светлую тему.
-        document.body.classList.toggle("dark");
-        // ЛАБА 11 — ЗАДАНИЕ 5. Обновляем значок и подписи кнопки.
-        const isDarkTheme = document.body.classList.contains("dark");
-        themeButton.textContent = isDarkTheme ? "☀" : "☾";
-        themeButton.setAttribute("aria-label", isDarkTheme ? "Включить светлую тему" : "Включить тёмную тему");
-        themeButton.setAttribute("aria-pressed", String(isDarkTheme));
-    });
-}
+// ЛАБА 14 — ЗАДАНИЕ 3. Тема подключена в js/theme.js.
 
 // ЛАБА 11 — ЗАДАНИЕ 6. Находим все вопросы FAQ.
 const faqButtons = document.querySelectorAll(".faq-question");
@@ -466,6 +451,21 @@ const nextReviewButton = document.querySelector(".slider-next");
 if (previousReviewButton) previousReviewButton.addEventListener("click", prevSlide);
 if (nextReviewButton) nextReviewButton.addEventListener("click", nextSlide);
 renderSlide();
+
+// ЛАБА 14 — ЗАДАНИЯ 9, 10. Один таймер с остановкой при наведении.
+let intervalId = null;
+function startSlider() {
+    if (intervalId !== null) return;
+    intervalId = setInterval(nextSlide, 5000);
+}
+function stopSlider() {
+    clearInterval(intervalId);
+    intervalId = null;
+}
+const slider = document.querySelector(".reviews-slider");
+slider.addEventListener("mouseenter", stopSlider);
+slider.addEventListener("mouseleave", startSlider);
+startSlider();
 
 // ==================== ЛАБОРАТОРНАЯ РАБОТА №12 ====================
 // ЛАБА 12 — ЗАДАНИЕ 1. 12 проектов: четыре лендинга, четыре магазина, четыре приложения.
@@ -638,6 +638,16 @@ function createProjectCard(project) {
     content.appendChild(details);
     card.appendChild(image);
     card.appendChild(content);
+    // ЛАБА 14 — ЗАДАНИЕ 7. Кнопка избранного.
+    const heart = document.createElement("button");
+    heart.type = "button";
+    heart.classList.add("favorite-button");
+    const selected = favorites.includes(project.id);
+    heart.textContent = selected ? "♥" : "♡";
+    heart.setAttribute("aria-label", "Избранное: " + project.title);
+    heart.setAttribute("aria-pressed", String(selected));
+    heart.addEventListener("click", function () { toggleFavorite(project.id); });
+    card.appendChild(heart);
     return card;
 }
 
@@ -715,6 +725,32 @@ function updateEmptyState(projectList) {
     showMoreButton.hidden = state.limit >= projectList.length;
 }
 
+// ЛАБА 14 — ЗАДАНИЕ 1. Превращаем массив в JSON и обратно.
+const jsonProjects = JSON.stringify(projects);
+const restoredProjects = JSON.parse(jsonProjects);
+console.log("Тип JSON:", typeof jsonProjects, "Проектов:", restoredProjects.length);
+
+// ЛАБА 14 — ЗАДАНИЯ 4, 7, 8. Читаем сохранённые настройки.
+function readSaved(key, fallback) {
+    try {
+        return JSON.parse(localStorage.getItem(key) ?? JSON.stringify(fallback));
+    } catch (error) {
+        return fallback;
+    }
+}
+let favorites = readSaved("favorites", []);
+if (!Array.isArray(favorites)) favorites = [];
+let onlyFavorites = false;
+function toggleFavorite(id) {
+    if (favorites.includes(id)) favorites = favorites.filter(item => item !== id);
+    else favorites.push(id);
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    updateProjects();
+}
+function filterFavorites(items) {
+    return onlyFavorites ? items.filter(item => favorites.includes(item.id)) : items;
+}
+
 // ЛАБА 12 — ЗАДАНИЕ 15. Общее состояние фильтров и единое обновление интерфейса.
 const state = {
     category: "all",
@@ -729,11 +765,41 @@ function updateProjects() {
     let result = searchProjects(projects, state.query);
     result = filterProjects(result, state.category);
     result = filterByTechnology(result, state.technology);
+    // ЛАБА 14 — ЗАДАНИЕ 8. Учитываем режим избранного.
+    result = filterFavorites(result);
     result = sortProjects(result, state.sortBy);
+    document.querySelector("#favorite-count").textContent = favorites.length;
+    document.querySelector("#favorites-toggle").setAttribute("aria-pressed", String(onlyFavorites));
     renderProjects(result, state.limit);
     updateCounter(result.length);
     updateEmptyState(result);
 }
+
+// ЛАБА 14 — ЗАДАНИЕ 4. Сохраняем и восстанавливаем фильтры.
+function saveFilters() {
+    localStorage.setItem("filters", JSON.stringify({
+        category: state.category, technology: state.technology, sortBy: state.sortBy
+    }));
+}
+const savedFilters = readSaved("filters", {});
+const validCategories = ["all", "landing", "shop", "app"];
+const validTechnologies = ["all", "HTML", "CSS", "JavaScript", "React"];
+const validSorts = ["default", "title-asc", "title-desc", "rating", "year"];
+if (validCategories.includes(savedFilters?.category)) state.category = savedFilters.category;
+if (validTechnologies.includes(savedFilters?.technology)) state.technology = savedFilters.technology;
+if (validSorts.includes(savedFilters?.sortBy)) state.sortBy = savedFilters.sortBy;
+
+// ЛАБА 14 — ЗАДАНИЕ 11. Rest собирает аргументы, Spread передаёт их дальше.
+function debounce(fn, delay = 300) {
+    let timerId;
+    function delayed(...args) {
+        clearTimeout(timerId);
+        timerId = setTimeout(() => fn(...args), delay);
+    }
+    delayed.cancel = function () { clearTimeout(timerId); };
+    return delayed;
+}
+const delayedUpdate = debounce(updateProjects);
 
 // ЛАБА 13 — ЗАДАНИЕ 2. Обновляем поиск при вводе и очищаем запрос кнопкой.
 const projectSearchInput = document.querySelector("#project-search");
@@ -745,12 +811,16 @@ projectSearchInput.addEventListener("input", function () {
     state.query = projectSearchInput.value;
     state.limit = 4;
     updateSearchClearButton();
-    updateProjects();
+    if (state.query.trim() === "") {
+        delayedUpdate.cancel();
+        updateProjects();
+    } else delayedUpdate();
 });
 projectSearchInput.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && projectSearchInput.value !== "") {
         projectSearchInput.value = "";
         state.query = "";
+        delayedUpdate.cancel();
         state.limit = 4;
         updateSearchClearButton();
         updateProjects();
@@ -759,6 +829,7 @@ projectSearchInput.addEventListener("keydown", function (event) {
 clearSearchButton.addEventListener("click", function () {
     projectSearchInput.value = "";
     state.query = "";
+    delayedUpdate.cancel();
     state.limit = 4;
     updateSearchClearButton();
     updateProjects();
@@ -772,6 +843,7 @@ const showMoreButton = document.querySelector("#show-more");
 categoryButtons.forEach(function (button) {
     button.addEventListener("click", function () {
         state.category = button.dataset.category;
+        saveFilters();
         state.limit = 4;
         categoryButtons.forEach(function (categoryButton) {
             const isSelected = categoryButton === button;
@@ -784,16 +856,31 @@ categoryButtons.forEach(function (button) {
 
 technologySelect.addEventListener("change", function () {
     state.technology = technologySelect.value;
+    saveFilters();
     state.limit = 4;
     updateProjects();
 });
 
 sortSelect.addEventListener("change", function () {
     state.sortBy = sortSelect.value;
+    saveFilters();
     state.limit = 4;
     updateProjects();
 });
 
+// ЛАБА 14 — ЗАДАНИЯ 4, 8. Обновляем элементы управления.
+categoryButtons.forEach(function (button) {
+    const active = button.dataset.category === state.category;
+    button.classList.toggle("is-selected", active);
+    button.classList.toggle("active", active);
+});
+technologySelect.value = state.technology;
+sortSelect.value = state.sortBy;
+document.querySelector("#favorites-toggle").addEventListener("click", function () {
+    onlyFavorites = !onlyFavorites;
+    state.limit = 4;
+    updateProjects();
+});
 showMoreButton.addEventListener("click", showMore);
 updateProjects();
 
@@ -892,33 +979,88 @@ emailInput.addEventListener("input", function () { revalidateAfterFirstCheck(ema
 serviceInput.addEventListener("input", function () { revalidateAfterFirstCheck(serviceInput, validateService); });
 agreementInput.addEventListener("input", function () { revalidateAfterFirstCheck(agreementInput, validateAgreement); });
 
-// ЛАБА 13 — ЗАДАНИЕ 13. Проверяем все поля, собираем данные и показываем результат без сервера.
-contactForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-    const nameIsValid = validateName();
-    const emailIsValid = validateEmail();
-    const phoneIsValid = validatePhone();
-    const serviceIsValid = validateService();
-    const messageIsValid = validateMessage();
-    const agreementIsValid = validateAgreement();
+// ЛАБА 14 — ЗАДАНИЕ 5. Сохраняем только текст сообщения.
+function updateMessageCounter() {
+    messageCount.textContent = String(messageInput.value.length);
+}
+messageInput.value = localStorage.getItem("draft") ?? "";
+updateMessageCounter();
+messageInput.addEventListener("input", function () {
+    localStorage.setItem("draft", messageInput.value);
+});
 
-    if (!(nameIsValid && emailIsValid && phoneIsValid && serviceIsValid && messageIsValid && agreementIsValid)) {
-        document.querySelector("#form-feedback").textContent = "Проверьте поля с ошибками и попробуйте снова.";
-        return;
-    }
-
-    // ЛАБА 13 — ЗАДАНИЕ 7. FormData собирает поля по атрибутам name.
-    const formData = new FormData(contactForm);
-    const data = Object.fromEntries(formData.entries());
-    console.log("Данные формы:", data);
-    document.querySelector("#form-feedback").textContent = "Спасибо, " + data.name + "! Сообщение подготовлено (демо, без отправки на сервер).";
-    contactForm.reset();
+// ЛАБА 14 — ЗАДАНИЕ 12. Учебная отправка через Promise.
+function sendForm(success = true) {
+    return new Promise(function (resolve, reject) {
+        setTimeout(function () {
+            if (success) resolve("Заявка принята!");
+            else reject(new Error("Ошибка отправки. Попробуйте ещё раз."));
+        }, 2000);
+    });
+}
+// ЛАБА 14 — ЗАДАНИЕ 14. Показываем состояние формы.
+const formStatus = document.querySelector("#form-status");
+const spinner = formStatus.querySelector(".spinner");
+const statusText = document.querySelector("#status-text");
+const sendButton = document.querySelector("#send-btn");
+function setState(type, message = "") {
+    formStatus.classList.remove("loading", "success", "error");
+    formStatus.classList.add(type);
+    formStatus.hidden = false;
+    spinner.hidden = type !== "loading";
+    statusText.textContent = message;
+    sendButton.disabled = type === "loading";
+}
+function clearValidation() {
     document.querySelectorAll(".contact-form .valid, .contact-form .invalid").forEach(function (field) {
         field.classList.remove("valid", "invalid");
         field.removeAttribute("aria-invalid");
     });
-    document.querySelectorAll(".contact-form .field-error").forEach(function (error) { error.textContent = ""; });
-    messageCount.textContent = "0";
+    document.querySelectorAll(".contact-form .field-error").forEach(function (error) {
+        error.textContent = "";
+    });
+}
+
+// ЛАБА 14 — ЗАДАНИЕ 13. Проверяем форму и ждём результат.
+let sending = false;
+contactForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (sending) return;
+    const checks = [validateName(), validateEmail(), validatePhone(),
+        validateService(), validateMessage(), validateAgreement()];
+    if (!checks.every(Boolean)) {
+        setState("error", "Проверьте поля с ошибками.");
+        return;
+    }
+    const data = Object.fromEntries(new FormData(contactForm));
+    const simulateError = document.querySelector("#simulate-error").checked;
+    sending = true;
+    setState("loading", "Отправляем...");
+    try {
+        await sendForm(!simulateError);
+        contactForm.reset();
+        clearValidation();
+        updateMessageCounter();
+        localStorage.removeItem("draft");
+        setState("success", "Спасибо, " + data.name + "! Заявка принята (учебная отправка).");
+    } catch (error) {
+        setState("error", error.message);
+    } finally {
+        sending = false;
+        sendButton.disabled = false;
+    }
+});
+
+// ЛАБА 14 — ЗАДАНИЕ 12. Отдельная демонстрация then/catch/finally.
+document.querySelectorAll("[data-promise]").forEach(function (button) {
+    button.addEventListener("click", function () {
+        const output = document.querySelector("#promise-result");
+        output.textContent = "Ожидание...";
+        sendForm(button.dataset.promise === "success")
+            .then(function (result) { output.textContent = result; })
+            .catch(function (error) { output.textContent = error.message; })
+            .finally(function () { console.log("Проверка Promise завершена"); });
+    });
 });
 
 // ЛАБА 13 — ЗАДАНИЕ 14. Карточка выбирает услугу и переносит фокус к форме.
@@ -936,3 +1078,7 @@ document.querySelector("#services-list").addEventListener("click", function (eve
     contactForm.scrollIntoView({ behavior: "smooth", block: "center" });
     nameInput.focus({ preventScroll: true });
 });
+// ЛАБА 14 — ЗАДАНИЕ 6. Число загрузок в этой вкладке.
+const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
+sessionStorage.setItem("visits", String(visits));
+document.querySelector("#visit-count").textContent = String(visits);

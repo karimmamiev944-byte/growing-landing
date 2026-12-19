@@ -6,6 +6,7 @@
     <meta name="description" content="Учебный проект Growing Landing — портфолио веб-разработчика">
     <title>Growing Landing — портфолио</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme.js" defer></script>
     <script src="js/script.js" defer></script>
 </head>
 <body>
@@ -140,6 +141,8 @@
                 </label>
             </div>
         </div>
+        <!-- ЛАБА 14 — ЗАДАНИЕ 8. Фильтр избранного. -->
+        <button class="button button-outline" id="favorites-toggle" type="button" aria-pressed="false">♡ Избранное (<span id="favorite-count">0</span>)</button>
         <p class="projects-count" id="projects-count" aria-live="polite"></p>
         <div class="projects-grid" id="projects-list" aria-live="polite"></div>
         <div class="projects-actions">
@@ -183,7 +186,7 @@
 
 
     <!-- Лабораторная №11: слайдер отзывов. -->
-    <section class="section section-soft" id="reviews">
+    <section class="section section-soft reviews-slider" id="reviews">
         <div class="container">
             <div class="section-heading">
                 <div><p class="section-label">06 / Отзывы</p>
@@ -265,7 +268,15 @@
                 </label>
                 <small class="field-error" id="agreement-error" aria-live="polite"></small>
 
-                <button class="button button-primary" type="submit">Отправить сообщение ↗</button>
+                <!-- ЛАБА 14 — ЗАДАНИЯ 12, 14. Учебная отправка и её состояния. -->
+                <label class="agreement-label"><input id="simulate-error" type="checkbox"> Проверить ошибку отправки</label>
+                <div id="form-status" role="status" hidden><span class="spinner" hidden></span><span id="status-text"></span></div>
+                <button class="button button-primary" id="send-btn" type="submit">Отправить сообщение ↗</button>
+                <details><summary>Проверка Promise</summary>
+                    <button type="button" data-promise="success">Успех</button>
+                    <button type="button" data-promise="error">Ошибка</button>
+                    <p id="promise-result" role="status"></p>
+                </details>
                 <p class="form-note">Форма проверяет введённые данные и показывает учебное подтверждение без отправки на сервер.</p>
                 <p id="form-feedback" aria-live="polite"></p>
             </form>
@@ -274,7 +285,7 @@
 </main>
 <footer class="footer">
     <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">G</span> grow<span
-            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="#top">Наверх ↑</a>
+            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing · Загрузок в этой вкладке: <span id="visit-count">0</span></span><a href="#top">Наверх ↑</a>
     </div>
 </footer>
 </body>

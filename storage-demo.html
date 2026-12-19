@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка LocalStorage</title></head>
+<body>
+<h1>Лаба 14 — задание 2</h1>
+<p>Откройте эту страницу через отдельный сервер на порту 8014.</p>
+<button id="demo" type="button">Проверить методы</button>
+<button id="clear" type="button">Очистить тестовое хранилище</button>
+<pre id="output"></pre>
+<script>
+const output = document.querySelector("#output");
+const isolated = location.hostname === "localhost" && location.port === "8014";
+if (!isolated) {
+    document.querySelector("#demo").disabled = true;
+    document.querySelector("#clear").disabled = true;
+    output.textContent = "Откройте http://localhost:8014/storage-demo.html";
+}
+if (isolated) output.textContent = "Сохранённое значение: " + localStorage.getItem("demo-persist");
+document.querySelector("#demo").onclick = function () {
+    localStorage.setItem("demo-persist", "Сохранено");
+    localStorage.setItem("demo", "42");
+    output.textContent = "getItem: " + localStorage.getItem("demo")
+        + "\nkey(0): " + localStorage.key(0)
+        + "\nlength: " + localStorage.length;
+    localStorage.removeItem("demo");
+    output.textContent += "\nПосле удаления: " + localStorage.getItem("demo");
+};
+document.querySelector("#clear").onclick = function () {
+    if (!isolated) return;
+    localStorage.clear();
+    output.textContent = "Тестовое хранилище очищено. length: " + localStorage.length;
+};
+</script>
+</body></html>

@@ -1627,3 +1627,16 @@ body.dark .project-select select {
 .service-order { margin-top: 1rem; }
 body.dark .project-search-row input { background: #222438; color: var(--ink); border-color: var(--border); }
 @media (max-width: 34rem) { .project-search-row { flex-direction: column; } }
+/* ЛАБА 14 — ЗАДАНИЕ 14. Состояния формы. */
+[hidden] { display: none !important; }
+#form-status { display: flex; align-items: center; gap: .6rem; font-weight: 700; }
+#form-status.loading { color: #8b5cf6; }
+#form-status.success { color: #15803d; }
+#form-status.error { color: #b91c1c; }
+body.dark #form-status.success { color: #86efac; }
+body.dark #form-status.error { color: #fca5a5; }
+.spinner { width: 16px; height: 16px; border: 3px solid #c7d2fe; border-top-color: #7c3aed; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.favorite-button { margin: 0 1rem 1rem; padding: .4rem .8rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--soft); color: var(--accent); font-size: 1.3rem; cursor: pointer; }
+.favorite-button[aria-pressed="true"], #favorites-toggle[aria-pressed="true"] { color: #d94669; }
+#send-btn:disabled { opacity: .65; cursor: wait; }
